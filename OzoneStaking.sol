@@ -899,6 +899,10 @@ contract OzoneXStaking is ReentrancyGuard, Ownable, Pausable {
         
         UserStake storage userStake = userStakes[msg.sender][_stakeIndex];
         require(userStake.isActive && !userStake.isBurned, "Stake is not active");
+        require(
+            block.timestamp >= userStake.startTime + pools[userStake.poolId].claimInterval,
+            "Stake is still locked"
+        );
         
         // Claim pending rewards if possible
         if (canClaim(msg.sender, _stakeIndex)) {
