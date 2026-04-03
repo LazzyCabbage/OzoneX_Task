@@ -1097,13 +1097,19 @@ contract OzoneXStaking is ReentrancyGuard, Ownable, Pausable {
      * @dev Emergency withdraw (only when paused)
      */
     function emergencyWithdrawUSDT(uint256 _amount) external onlyOwner whenPaused {
+        require(_amount <= stakingUSDTReserves, "Insufficient USDT reserves");
+        stakingUSDTReserves -= _amount;
         require(usdtToken.transfer(owner(), _amount), "Transfer failed");
+        emit USDTReservesWithdrawn(_amount);
     }
     
     /**
      * @dev Emergency withdraw OZONE (only when paused)
      */
     function emergencyWithdrawOZONE(uint256 _amount) external onlyOwner whenPaused {
+        require(_amount <= ozoneReserves, "Insufficient OZONE reserves");
+        ozoneReserves -= _amount;
         require(ozoneToken.transfer(owner(), _amount), "Transfer failed");
+        emit OzoneReservesWithdrawn(_amount);
     }
 }
