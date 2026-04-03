@@ -1,0 +1,371 @@
+:root {
+  --bg-dark: #050505;
+  --card-bg: #0a0a0a;
+  --border-color: #1a1a1a;
+  --text-white: #ffffff;
+  --text-dim: #666666;
+  --primary-white: #ffffff;
+  --primary-text-black: #000000;
+  --secondary-bg: #111111;
+  --secondary-hover: #161616;
+  --accent-green: #10b981;
+  --accent-red: #ef4444;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Wallet Panel (Top Right Fixed) */
+.wallet-panel {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  width: 200px;
+  background: transparent;
+  z-index: 100;
+}
+
+.wallet-header {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wallet-toggle {
+  display: flex;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 2px;
+  margin-bottom: 16px;
+}
+
+.toggle-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  padding: 6px 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.toggle-btn.active {
+  background: var(--primary-white);
+  color: var(--primary-text-black);
+}
+
+.wallet-section {
+  margin-bottom: 16px;
+}
+
+.wallet-role-label {
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.wallet-address {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-white);
+}
+
+.wallet-balances {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wallet-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.wallet-row.dim {
+  color: var(--text-dim);
+}
+
+.dim-text {
+  color: var(--text-dim);
+}
+
+/* Main Layout */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dashboard-header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.dashboard-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 760px;
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-header h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-white);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-green);
+  border-radius: 50%;
+}
+
+/* Reserves Grid */
+.reserves-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.stat-box {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+.small-text {
+  font-size: 1rem;
+}
+
+/* Bugs Grid */
+.bugs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.description {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* Buttons */
+.btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.full-btn {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.btn.primary {
+  background: var(--primary-white);
+  color: var(--primary-text-black);
+}
+
+.btn.primary:hover {
+  background: #e5e5e5;
+}
+
+.btn.secondary {
+  background: var(--secondary-bg);
+  border: 1px solid #222;
+  color: var(--text-white);
+}
+
+.btn.secondary:hover {
+  background: var(--secondary-hover);
+  border-color: #333;
+}
+
+.btn.outline-active {
+  border: 1px solid #444;
+}
+
+.btn-sub {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  margin-left: 6px;
+  font-weight: 500;
+}
+
+.withdraw-group {
+  background: var(--secondary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.input-field {
+  width: 100%;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  color: var(--text-white);
+  padding: 12px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: #444;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-row .btn {
+  flex: 1;
+  padding: 10px;
+}
+
+.stake-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* Logs Section */
+.logs-section {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.logs-section h3 {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+
+.logs-container {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 16px;
+  height: 200px;
+  overflow-y: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.log-entry {
+  margin-bottom: 4px;
+  display: flex;
+  gap: 8px;
+}
+
+.log-entry::before {
+  content: ">";
+  color: var(--text-dim);
+}
+
+.log-entry.info {
+  color: var(--text-dim);
+}
+
+.log-entry.success {
+  color: var(--accent-green);
+}
+
+.log-entry.error {
+  color: var(--accent-red);
+}

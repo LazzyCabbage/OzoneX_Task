@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OzoneStaking Bug Test Dashboard</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+  <body>
+    <!-- Top Nav / Fixed Panel -->
+    <aside class="wallet-panel">
+      <div class="wallet-header">
+        <span class="wallet-icon" style="display: flex; align-items: center;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
+            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+            <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+          </svg>
+        </span>
+        <span class="wallet-title">WALLET</span>
+      </div>
+
+      <div class="wallet-toggle">
+        <button id="toggleUser" class="toggle-btn active">User</button>
+        <button id="toggleOwner" class="toggle-btn">Owner</button>
+      </div>
+
+      <div class="wallet-section">
+        <div class="wallet-role-label" id="walletRoleBadge">STAKER</div>
+        <div class="wallet-address" id="walletAddress">0x7099...79C8</div>
+      </div>
+
+      <div class="wallet-balances">
+        <div class="wallet-row">
+          <span>USDT</span>
+          <span id="walletUSDT">—</span>
+        </div>
+        <div class="wallet-row">
+          <span>OZONE</span>
+          <span id="walletOZONE">—</span>
+        </div>
+        <div class="wallet-row dim">
+          <span>ETH (GAS)</span>
+          <span id="walletETH">—</span>
+        </div>
+      </div>
+      
+      <!-- Hidden manual key input -->
+      <div style="display:none; margin-top:12px;">
+        <input type="password" id="customKey" placeholder="Private Key" class="custom-key-input">
+        <button id="btnConnect" class="btn secondary mini">Connect</button>
+      </div>
+    </aside>
+
+    <main class="container">
+      <header class="dashboard-header">
+        <h1>OzoneX <span class="dim-text">Staking</span></h1>
+      </header>
+
+      <div class="main-content">
+        
+        <!-- Contract Reserves (Full Width) -->
+        <section class="card full-width">
+          <div class="card-header">
+            <h2>Contract Reserves</h2>
+            <div class="status-dot"></div>
+          </div>
+          <div class="reserves-grid">
+            <div class="stat-box">
+              <span class="stat-label">USDT RESERVES</span>
+              <span class="stat-value" id="usdtReserveLabel">0.00</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">OZONE RESERVES</span>
+              <span class="stat-value" id="ozoneReserveLabel">0.00</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">TOTAL OZONE STAKED</span>
+              <span class="stat-value" id="totalStakedLabel">0.00</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">ACTIVE STAKES</span>
+              <span class="stat-value" id="activeStakesLabel">0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two Columns for Bugs -->
+        <div class="bugs-grid">
+          
+          <!-- Bug 1 -->
+          <section class="card">
+            <div class="card-header">
+              <h2>Bug 1: Emergency Withdrawals</h2>
+            </div>
+            <p class="description">Verifies that internal reserves accurately decrease when the emergency withdrawal is fired. Must be paused first.</p>
+            
+            <button id="btnPauseContract" class="btn secondary full-btn">1. Pause Contract</button>
+
+            <div class="withdraw-group">
+              <input type="number" id="emergencyAmount" class="input-field" placeholder="Amount" value="100" />
+              <div class="btn-row">
+                <button id="btnEmergencyUSDT" class="btn primary">Withdraw USDT</button>
+                <button id="btnEmergencyOZONE" class="btn primary">Withdraw OZONE</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bug 2 -->
+          <section class="card">
+            <div class="card-header">
+              <h2>Bug 2: Unstake Lock Period</h2>
+            </div>
+            <p class="description">Verifies that a user cannot unstake before the 15-day claim interval has elapsed.</p>
+            
+            <div class="stake-stats-row">
+              <div class="stat-box split">
+                <span class="stat-label">YOUR STAKE</span>
+                <span class="stat-value" id="userStakeLabel">0.00 <span class="dim-text" style="font-size:0.6em;">OZONE</span></span>
+              </div>
+              <div class="stat-box split">
+                <span class="stat-label">STAKE STATUS</span>
+                <span class="stat-value small-text" style="color:#666;" id="stakeStatusLabel">Inactive</span>
+              </div>
+            </div>
+
+            <div class="action-stack">
+              <button id="btnStake" class="btn primary full-btn">1. Stake 100 OZONE</button>
+              <button id="btnAttemptUnstake" class="btn secondary full-btn">2. Verify Early Unstake is Blocked</button>
+              <button id="btnFastForward" class="btn secondary full-btn">3. Fast Forward 15 Days</button>
+              <button id="btnFinalUnstake" class="btn secondary full-btn outline-active">4. Click Here for Final Unstake</button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Execution Logs -->
+        <div class="logs-section">
+          <h3>EXECUTION LOGS</h3>
+          <div id="logs" class="logs-container">
+             <div class="log-entry info">> Initializing test environment...</div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
